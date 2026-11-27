@@ -3,13 +3,11 @@ import TarefaItem from './TarefaItem';
 function ListaTarefas({ tarefas, prioridadePorId = {}, usuarioPorId = {}, projetoPorId = {}, onDeletar, onEditar, moverTarefa, iniciarArraste, encerrarArraste, movimentando }) {
   return (
     <section id='lista-section'>
-      {/* Mensagem quando nao ha tarefas */}
       {tarefas.length === 0 && (
         <p className='msg-vazia'>
           Nenhuma tarefa nesta coluna.
         </p>
       )}
-      {/* Lista renderizada dinamicamente */}
       {tarefas.length > 0 && (
         <ul id='lista-tarefas'>
           {tarefas.map(tarefa => (

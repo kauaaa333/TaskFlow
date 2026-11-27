@@ -1,4 +1,4 @@
-// Cada detalhe da validação ocupa uma linha no modal. Aceita também a API legada.
+// Aceita os formatos atual e antigo de erro da API.
 export function mensagensDeErro(erro) {
   if (!erro?.response) return ['Não foi possível conectar à API.'];
 

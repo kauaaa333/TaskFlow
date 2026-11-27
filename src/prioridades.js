@@ -1,4 +1,4 @@
-// A API devolve a descrição sem acento (como no banco); aqui fica o rótulo para exibir
+// Rótulos de exibição para as descrições do banco.
 const ROTULOS = {
   baixissima: 'Baixíssima',
   baixa: 'Baixa',
