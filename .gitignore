@@ -26,3 +26,5 @@ Thumbs.db
 .idea/
 .vercel
 .env*
+/playwright-report/
+/test-results/

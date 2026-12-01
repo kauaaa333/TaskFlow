@@ -1,5 +1,13 @@
 # TaskFlow
 
+## Testes do frontend
+
+`npm test` roda a regressão existente e os testes de componentes com Vitest e Testing Library. Os testes do quadro simulam a API e não acessam o banco.
+
+Instale o Chromium com `npx playwright install chromium`. Depois, use `npm run e2e` para testar o acesso sem sessão e o formulário do visitante. Esses casos também rodam no GitHub Actions.
+
+Para rodar também login e persistência, defina `TASKFLOW_BACKEND_DIR` com o caminho do repositório backend e rode `npm run e2e`. O backend precisa ter o banco isolado configurado e o usuário didático das fixtures já preparado. O Playwright inicia a API pelo comando `npm run dev:teste`, que valida a conexão antes de abrir a porta. Não use credenciais de produção.
+
 Quadro de tarefas com React e Vite, integrado a uma API Node.js com PostgreSQL.
 
 [Aplicação](https://task-flow-gamma-inky.vercel.app/) · [Backend](https://github.com/kauaaa333/backend.api) · [Swagger](https://backend-api-black-seven.vercel.app/docs/)
