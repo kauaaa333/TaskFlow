@@ -8,7 +8,20 @@ permissions:
 jobs:
   teste:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: taskflow_ci
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/taskflow_ci
+      TEST_APP_DATABASE_URL: postgresql://app_usuario:ci-app-only@127.0.0.1:5432/taskflow_ci
+      TEST_DATABASE_EXPECTED_HOST: 127.0.0.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -22,4 +35,18 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: kauaaa333/backend.api
+          ref: fd8c4cea146892cf0002a93d765119c5eb316772
+          path: backend-e2e
+          persist-credentials: false
+      - name: Preparar API e banco de testes
+        working-directory: backend-e2e
+        run: |
+          DATABASE_URL="$TEST_DATABASE_URL" DIRECT_URL="$TEST_DATABASE_URL" npm ci
+          node test/setup-ci.cjs
+          node -e "require('./test/fixtures')().catch(e => { console.error(e.message); process.exitCode = 1 })"
       - run: npm run e2e
+        env:
+          TASKFLOW_BACKEND_DIR: ${{ github.workspace }}/backend-e2e

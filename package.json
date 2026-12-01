@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "overrides": {
+    "cross-spawn": "8.0.0",
+    "minimatch@>=7": "11.0.9"
+  },
   "scripts": {
     "test": "npm run test:regressao && vitest run",
     "test:regressao": "node --test test/*.test.js",
